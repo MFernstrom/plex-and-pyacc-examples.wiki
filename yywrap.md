@@ -93,14 +93,12 @@ Run it with `./filename <file to scan> <second file to scan>`
 
 When the program runs we first set all status values to 0 by calling the procedure resetStatus, then we set the currentFile to 1 to correspond with the first passed in parameter value.
 
-Next we assign the first file to srcFile, and set the yyinput to srcFile so the lexer uses it as its input.
+Now we assign the first file to `srcFile` and set the lexers `yyinput` to `srcFile` to use it as our input.
 
-Now to the magic, we call the lexing function `yylex();`
+Finally we call the lexing function `yylex();`
 
-`yywrap()` is called at the end of the file being read.
+When the lexer has completed lexing the file, it calls `yywrap`.
 
-In it we check if currentFile is there are more files to process (`paramCount` shows the number of parameters passed into the executable) and if there are, we close the current file, set srcFile to the next file, and returns `false` to show that we're not done processing.
+In `yywrap` we check if `currentFile` is the same as `paramCount` and if there are, we close the current file, set `srcFile` to the next file, and returns `false` to signal that `yylex();` needs to run again.
 
-This causes `yylex()` to be run again, when it's done it outputs the values again.
-
-If we ARE are the last value, we just return `true`, close the srcFile, and the program exits.
+If we ARE are the last value, we just return `true`, close the `srcFile`, and the program exits.
